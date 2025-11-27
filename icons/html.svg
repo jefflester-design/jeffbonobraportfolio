@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <linearGradient id="htmlGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#E34F26"></stop>
+    <stop offset="100%" stop-color="#F06529"></stop>
+  </linearGradient>
+  <rect width="512" height="512" rx="50" fill="url(#htmlGrad)"></rect>
+  <text x="50%" y="60%" font-size="200" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif">HTML</text>
+</svg>

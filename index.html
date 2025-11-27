@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jeff Bonaobra — Portfolio</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ============= RESET ============= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  line-height: 1.6;
+}
+
+/* ============= GLOBAL WRAPPER ============= */
+.wrap {
+  width: 90%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* ============= HEADER ============= */
+header {
+  width: 100%;
+  padding: 20px 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  backdrop-filter: blur(10px);
+  background: rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  z-index: 1000;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 45px;
+  height: 45px;
+  background: linear-gradient(135deg, #3d00ff, #008cff);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.name {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* Navigation */
+nav {
+  position: relative;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #8abaff;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+  color: #fff;
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.hamburger div {
+  width: 25px;
+  height: 3px;
+  background: #8abaff;
+  transition: 0.3s;
+}
+
+/* ============= HERO SECTION ============= */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 80px;
+  background: linear-gradient(135deg, #000014, #21005f, #004b8d);
+  position: relative;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Content container */
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+  max-width: 1100px;
+}
+
+/* Hero text */
+.hero-content {
+  max-width: 600px;
+  text-align: center;
+}
+
+/* Gradient Hero Title */
+.hero-content h1 {
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1.2;
+  background: linear-gradient(135deg, #6a5cff, #00d0ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  margin-bottom: 15px;
+}
+
+.hero-content p {
+  font-size: 20px;
+  color: #ccc;
+  max-width: 550px;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.hero-content p b {
+  background: linear-gradient(135deg, #5f5fff, #9c16a6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+
+
+/* Avatar container */
+.hero-avatar-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Hero Avatar */
+.hero-avatar-container img {
+  width: 350px;
+  max-width: 85%;
+  height: auto;
+  border-radius: 50%;
+  border: 5px solid #4c00ff;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  transition: transform 0.3s ease;
+  position: relative;
+  top: 30px;
+  cursor: pointer;
+}
+.hero-avatar-container img:hover {
+  transform: rotateY(15deg) rotateX(10deg) scale(1.05);
+}
+
+/* Hero CTA */
+.cta {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 26px;
+  background: linear-gradient(135deg, #4c00ff, #008cff);
+  border-radius: 8px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(76, 0, 255, 0.6);
+}
+
+/* ============= FLOATING ICONS ============= */
+.floating-icons {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.float-icon {
+  position: absolute;
+  width: 40px;
+  opacity: 0.8;
+  animation: floatMove 20s linear infinite;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.float-icon:hover {
+  transform: scale(1.5) rotate(15deg);
+  opacity: 1;
+}
+
+@keyframes floatMove {
+  0% { transform: translateY(100vh) translateX(0) rotate(0deg); }
+  50% { transform: translateY(50vh) translateX(20px) rotate(180deg); }
+  100% { transform: translateY(-50vh) translateX(-20px) rotate(360deg); }
+}
+
+/* ============= RESPONSIVE — LEFT + RIGHT LAYOUT ============= */
+@media (min-width: 768px) {
+  .hero {
+    text-align: left;
+  }
+
+  .hero-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 80px;
+  }
+
+  .hero-avatar-container {
+    justify-content: flex-end;
+  }
+
+  .hero-content {
+    max-width: 500px;
+  }
+}
+
+/* ============= SECTIONS ============= */
+section {
+  padding: 90px 0;
+}
+
+.section-title {
+  font-size: 34px;
+  font-weight: 700;
+}
+
+/* ============= ABOUT ============= */
+/* About section individual animation */
+.about p {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.about p.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Optional: CTA button animation */
+.about .cta {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1s ease-out, transform 1s ease-out 0.3s;
+}
+
+.about .cta.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ============= PROJECTS ============= */
+.projects-grid {
+  margin-top: 25px;
+  display: grid;
+  gap: 25px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.project {
+  background: rgba(255,255,255,0.04);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,140,255,0.3);
+  transition: 0.4s ease;
+  cursor: pointer;
+  position: relative;
+}
+.project:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(76,0,255,0.5);
+}
+.project .tools {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  transform: translateY(20px);
+  opacity: 0;
+}
+.project:hover .tools {
+  transform: translateY(0);
+  opacity: 1;
+}
+.project h3 {
+  font-size: 20px;
+  color: #9fcaff;
+}
+
+/* ============= SKILLS ============= */
+.skills-grid {
+  display: grid;
+  gap: 20px;
+  max-width: 500px;
+}
+.skill .bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 5px;
+  margin-top: 6px;
+  background: rgba(255,255,255,0.1);
+  overflow: hidden;
+}
+.skill .bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(135deg, #004bff, #9d00ff);
+  transition: width 1s ease, box-shadow 0.3s ease;
+}
+.skill:hover .bar span {
+  box-shadow: 0 0 15px rgba(76,0,255,0.7);
+}
+
+/* ============= CONTACT ============= */
+#contact aside {
+  max-width: 450px;
+}
+#contact aside div {
+  background: rgba(255,255,255,0.06);
+  padding: 18px;
+  border-radius: 14px;
+  margin-bottom: 15px;
+}
+#contact aside a:hover {
+  transform: scale(1.2);
+  color: #ff80ff;
+  transition: 0.3s;
+}
+#contact aside div strong {
+  cursor: pointer;
+  transition: 0.3s;
+}
+#contact aside div strong:hover {
+  color: #00d0ff;
+}
+
+/* ============= FOOTER ============= */
+footer {
+  text-align: center;
+  padding: 20px 0;
+  background: #000;
+  margin-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ============= SCROLL ANIMATION ============= */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 1s ease-out;
+}
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============= RESPONSIVE ============= */
+@media screen and (max-width: 1024px) {
+  .hero-avatar-container img { width: 280px; top: 25px; }
+  .hero-content h1 { font-size: 50px; }
+  .hero-content p { font-size: 18px; }
+}
+
+@media screen and (max-width: 768px) {
+  nav ul {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background: rgba(0,0,0,0.95);
+    flex-direction: column;
+    width: 200px;
+    padding: 15px;
+    gap: 15px;
+    display: none;
+  }
+  nav ul.show { display: flex; }
+  .hamburger { display: flex; }
+  .hero-avatar-container img { width: 220px; top: 20px; }
+  .hero-content h1 { font-size: 36px; }
+  .hero-content p { font-size: 16px; }
+  .float-icon { width: 25px; }
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav wrap">
+    <div class="brand">
+      <div class="logo">JB</div>
+      <div class="name">Jeff Bonaobra</div>
+    </div>
+    <nav>
+      <div class="hamburger" id="hamburger">
+        <div></div><div></div><div></div>
+      </div>
+      <ul id="nav-links">
+        <li><a href="#hero" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero" class="hero">
+  <div class="hero-inner wrap">
+    <div class="hero-content">
+      <h1>Hello, I'm Jeff Lester</h1>
+      <p><b>Graphic Designer | Canva Enthusiast | Student Developer</b><br>
+      I design clean, modern visuals for school projects, events, and online use.</p>
+      <a href="#projects" class="cta">View My Work</a>
+    </div>
+    <div class="hero-avatar-container">
+      <img src="avatar.png" alt="Jeff Avatar">
+    </div>
+  </div>
+  <div class="floating-icons">
+    <img src="icons/canva.svg" alt="Canva Icon" class="float-icon">
+    <img src="icons/css.svg" alt="CSS Icon" class="float-icon">
+    <img src="icons/html.svg" alt="HTML Icon" class="float-icon">
+    <img src="icons/js.svg" alt="JS Icon" class="float-icon">
+    <img src="icons/design.svg" alt="Design Icon" class="float-icon">
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- ABOUT -->
+<section id="about" class="fade-in">
+  <h2 class="section-title">About Me</h2>
+  <div class="about">
+    <p>Hello! I'm a curious, creative generalist with a passion for blending design, storytelling, and code to spark meaningful connections. I explore where art meets purpose, creating digital experiences that turn ideas into impact—for visionaries, brands, and anyone ready to bring their vision to life.
+    </b>Outside the screen, you’ll find me coding for fun, chasing sunsets, or getting lost in a good book. With a spirit full of curiosity and determination, I’m always learning and experimenting—let’s turn curiosity into ideas that matters and happen!</p>
+    <a class="cta" href="#contact">Contact Me</a>
+  </div>
+</section>
+
+
+  <!-- PROJECTS -->
+  <section id="projects" class="fade-in">
+    <h2 class="section-title">My Work</h2>
+    <div class="projects-grid">
+      <article class="project">
+        <h3>Dynamic Booking Website</h3>
+        <p>Car Booking System offering flexibility & hassle-free booking</p>
+        <div class="tools">Tools: PHP & MYSQL • HTML, CSS, & JS• Canva</div>
+      </article>
+      <article class="project">
+        <h3>Student Government System</h3>
+        <p>Editable templates optimized for engagement.</p>
+        <div class="tools">Tools: Java • JavaSwing • Canva</div>
+      </article>
+      <article class="project">
+        <h3>Event Flyer and ID Designs</h3>
+        <p>Flyers and ID's created for school and youth events.</p>
+        <div class="tools">Tools: Canva • Layout • Photo Editing</div>
+      </article>
+      <article class="project">
+        <h3>Logo Designs</h3>
+        <p>Minimalist and yet attractive with powerful impacts.</p>
+        <div class="tools">Tools: Canva • Layout • Photo Editing</div>
+      </article>
+      <article class="project">
+        <h3>Posters</h3>
+        <p>Blend with creativity and clarity.</p>
+        <div class="tools">Tools: Canva • Layout • Photo Editing</div>
+      </article>
+      <article class="project">
+        <h3>Invitations & Certificates</h3>
+        <p>Setting tone, boosting pride, and making memorable moments.</p>
+        <div class="tools">Tools: Canva • Layout • Photo Editing</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="fade-in">
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-grid">
+      <div class="skill"><div>Canva</div><div class="bar"><span style="width:88%"></span></div></div>
+      <div class="skill"><div>CapCut</div><div class="bar"><span style="width:60%"></span></div></div>
+      <div class="skill"><div>PHP & MySQL</div><div class="bar"><span style="width:36%"></span></div></div>
+      <div class="skill"><div>HTML & CSS</div><div class="bar"><span style="width:36%"></span></div></div>
+      <div class="skill"><div>JS & Java</div><div class="bar"><span style="width:36%"></span></div></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="fade-in">
+    <h2 class="section-title">Get in Touch</h2>
+    <aside>
+      <div>
+        <strong>Email</strong>
+        <div style="margin-top: 6px;">jeffbonaobra29@gmail.com</div>
+      </div>
+      <div>
+        <strong>Find Me</strong>
+        <div style="margin-top:8px;display:flex;gap:10px">
+          <a href="https://www.facebook.com/jeff.lester.bonaobra.2025" style="color:#82b3ff">Facebook</a>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+</main>
+
+<footer>
+  © 2025 Jeff Bonaobra
+</footer>
+
+<script>
+// Scroll fade-in animation for all .fade-in sections
+const faders = document.querySelectorAll('.fade-in');
+const appear = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+    } else {
+      entry.target.classList.remove("show");
+    }
+  });
+},{ threshold: 0.3 });
+faders.forEach(section => appear.observe(section));
+
+// Hamburger toggle
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('nav-links');
+hamburger.addEventListener('click', () => { navLinks.classList.toggle('show'); });
+
+// Hide nav when link clicked
+document.querySelectorAll('#nav-links a').forEach(link => {
+  link.addEventListener('click', () => navLinks.classList.remove('show'));
+});
+
+// Animate About section paragraphs & CTA in and out
+const aboutElements = document.querySelectorAll('.about p, .about .cta');
+const aboutObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('show'); // fade in
+    } else {
+      entry.target.classList.remove('show'); // fade out
+    }
+  });
+}, { threshold: 0.3 });
+aboutElements.forEach(el => aboutObserver.observe(el));
+
+// Floating icons random positions and animation
+document.querySelectorAll('.float-icon').forEach(icon => {
+  const randomX = Math.random() * 90;
+  const randomDelay = Math.random() * 10;
+  const randomDuration = 15 + Math.random() * 10;
+  icon.style.left = randomX + 'vw';
+  icon.style.animationDelay = randomDelay + 's';
+  icon.style.animationDuration = randomDuration + 's';
+});
+
+// Skill bar animation
+const skillBars = document.querySelectorAll('.skill .bar span');
+const skillsObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      const span = entry.target;
+      const width = span.dataset.width || span.style.width; // use data-width fallback
+      span.style.width = '0';
+      setTimeout(() => { span.style.width = width; }, 100);
+    }
+  });
+},{threshold: 0.3});
+skillBars.forEach(span => {
+  span.dataset.width = span.style.width; // store original width
+  skillsObserver.observe(span);
+});
+
+// Copy email to clipboard
+const emailBox = document.querySelector('#contact aside div strong');
+emailBox.addEventListener('click', () => {
+  navigator.clipboard.writeText('jeffbonaobra29@gmail.com');
+  alert('Email copied to clipboard!');
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <linearGradient id="designGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#FF6EC7"></stop>
+    <stop offset="100%" stop-color="#6E00FF"></stop>
+  </linearGradient>
+  <rect width="512" height="512" rx="50" fill="url(#designGrad)"></rect>
+  <circle cx="256" cy="256" r="100" fill="#fff" opacity="0.5"></circle>
+  <path d="M256 156 L256 356 M156 256 L356 256" stroke="#fff" stroke-width="20" stroke-linecap="round"></path>
+</svg>
